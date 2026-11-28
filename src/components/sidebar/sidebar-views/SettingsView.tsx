@@ -5,6 +5,7 @@ import { editorFonts } from "@/resources/Fonts"
 import { editorThemes } from "@/resources/Themes"
 import { langNames } from "@uiw/codemirror-extensions-langs"
 import { ChangeEvent, useEffect } from "react"
+import { PiCaretDownBold } from "react-icons/pi"
 
 function SettingsView() {
     const {
@@ -54,11 +55,13 @@ function SettingsView() {
                     title="Font Family"
                 />
                 {/* Choose font size option */}
+                <div className="relative">
                 <select
                     value={fontSize}
                     onChange={handleFontSizeChange}
-                    className="rounded-md border-none bg-darkHover px-4 py-2 text-white outline-none"
+                    className="rounded-md border border-transparent bg-darkHover py-2 pl-4 pr-9 text-white outline-none focus:border-primary"
                     title="Font Size"
+                    aria-label="Font Size"
                 >
                     {[...Array(13).keys()].map((size) => {
                         return (
@@ -68,6 +71,11 @@ function SettingsView() {
                         )
                     })}
                 </select>
+                <PiCaretDownBold
+                    size={16}
+                    className="pointer-events-none absolute bottom-3 right-3 text-white"
+                />
+                </div>
             </div>
             {/* Choose theme option */}
             <Select
@@ -83,9 +91,9 @@ function SettingsView() {
                 options={langNames}
                 title="Language"
             />
-            {/* Choose language option */}
+            {/* Reset settings */}
             <button
-                className="mt-auto w-full rounded-md border-none bg-darkHover px-4 py-2 text-white outline-none"
+                className="mt-auto w-full rounded-md border-none bg-darkHover px-4 py-2 text-white outline-none transition-colors hover:bg-darkHover/70"
                 onClick={resetSettings}
             >
                 Reset to default

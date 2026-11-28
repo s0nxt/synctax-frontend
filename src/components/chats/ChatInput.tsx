@@ -36,17 +36,19 @@ function ChatInput() {
     return (
         <form
             onSubmit={handleSendMessage}
-            className="flex justify-between rounded-md border border-primary"
+            className="flex justify-between overflow-hidden rounded-md border border-darkHover transition-colors focus-within:border-primary"
         >
             <input
                 type="text"
-                className="w-full flex-grow rounded-md border-none bg-dark p-2 outline-none"
+                className="w-full min-w-0 flex-grow border-none bg-dark p-2 outline-none"
+                aria-label="Message"
                 placeholder="Enter a message..."
                 ref={inputRef}
             />
             <button
-                className="flex items-center justify-center rounded-r-md  bg-primary p-2 text-black"
+                className="flex items-center justify-center bg-primary p-2 text-black transition-opacity hover:opacity-90"
                 type="submit"
+                aria-label="Send message"
             >
                 <LuSendHorizonal size={24} />
             </button>

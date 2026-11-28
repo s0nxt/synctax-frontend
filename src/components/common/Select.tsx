@@ -9,15 +9,19 @@ interface SelectProps {
 }
 
 function Select({ onChange, value, options, title }: SelectProps) {
+    const id = `select-${title.toLowerCase().replace(/\s+/g, "-")}`
     return (
         <div className="relative w-full">
-            <label className="mb-2">{title}</label>
+            <label className="mb-1 block text-sm text-gray-300" htmlFor={id}>
+                {title}
+            </label>
             <select
-                className="w-full rounded-md border-none bg-darkHover px-4 py-2 text-white outline-none"
+                id={id}
+                className="w-full rounded-md border border-transparent bg-darkHover px-4 py-2 pr-10 text-white outline-none focus:border-primary"
                 value={value}
                 onChange={onChange}
             >
-                {options.sort().map((option) => {
+                {[...options].sort().map((option) => {
                     const value = option
                     const name =
                         option.charAt(0).toUpperCase() + option.slice(1)
@@ -31,7 +35,7 @@ function Select({ onChange, value, options, title }: SelectProps) {
             </select>
             <PiCaretDownBold
                 size={16}
-                className="absolute bottom-3 right-4 z-10 text-white"
+                className="pointer-events-none absolute bottom-3 right-4 z-10 text-white"
             />
         </div>
     )

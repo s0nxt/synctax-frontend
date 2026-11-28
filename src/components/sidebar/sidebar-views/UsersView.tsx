@@ -28,9 +28,16 @@ function UsersView() {
 
     const shareURL = async () => {
         const url = window.location.href
+        // navigator.share is missing on most desktop browsers; fall back to copying
+        if (!navigator.share) {
+            copyURL()
+            return
+        }
         try {
             await navigator.share({ url })
         } catch (error) {
+            // The user closing the share sheet is not an error
+            if ((error as DOMException)?.name === "AbortError") return
             toast.error("Unable to share URL")
             console.log(error)
         }
@@ -53,25 +60,28 @@ function UsersView() {
                 <div className="flex w-full gap-4">
                     {/* Share URL button */}
                     <button
-                        className="flex flex-grow items-center justify-center rounded-md bg-white p-3 text-black"
+                        className="flex flex-grow items-center justify-center rounded-md bg-white p-3 text-black transition-opacity hover:opacity-80"
                         onClick={shareURL}
                         title="Share Link"
+                        aria-label="Share link"
                     >
                         <IoShareOutline size={26} />
                     </button>
                     {/* Copy URL button */}
                     <button
-                        className="flex flex-grow items-center justify-center rounded-md bg-white p-3 text-black"
+                        className="flex flex-grow items-center justify-center rounded-md bg-white p-3 text-black transition-opacity hover:opacity-80"
                         onClick={copyURL}
                         title="Copy Link"
+                        aria-label="Copy link"
                     >
                         <LuCopy size={22} />
                     </button>
                     {/* Leave room button */}
                     <button
-                        className="flex flex-grow items-center justify-center rounded-md bg-primary p-3 text-black"
+                        className="flex flex-grow items-center justify-center rounded-md bg-danger p-3 text-white transition-opacity hover:opacity-80"
                         onClick={leaveRoom}
                         title="Leave room"
+                        aria-label="Leave room"
                     >
                         <GoSignOut size={22} />
                     </button>

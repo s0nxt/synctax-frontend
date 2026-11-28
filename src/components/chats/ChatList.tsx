@@ -1,5 +1,6 @@
 import { useAppContext } from "@/context/AppContext"
 import { useChatRoom } from "@/context/ChatContext"
+import cn from "classnames"
 import { SyntheticEvent, useEffect, useRef } from "react"
 
 function ChatList() {
@@ -40,26 +41,32 @@ function ChatList() {
             onScroll={handleScroll}
         >
             {/* Chat messages */}
-            {messages.map((message, index) => {
+            {messages.length === 0 && (
+                <p className="mt-4 text-center text-sm text-gray-400">
+                    No messages yet. Say hi!
+                </p>
+            )}
+            {messages.map((message) => {
+                const isOwn = message.username === currentUser.username
                 return (
                     <div
-                        key={index}
-                        className={
-                            "mb-2 w-[80%] self-end break-words rounded-md bg-dark px-3 py-2" +
-                            (message.username === currentUser.username
-                                ? " ml-auto "
-                                : "")
-                        }
+                        key={message.id}
+                        className={cn(
+                            "mb-2 w-fit min-w-[50%] max-w-[85%] break-words rounded-md px-3 py-2",
+                            isOwn
+                                ? "ml-auto rounded-br-none bg-primary/15"
+                                : "rounded-bl-none bg-dark",
+                        )}
                     >
-                        <div className="flex justify-between">
-                            <span className="text-xs text-primary">
-                                {message.username}
+                        <div className="flex justify-between gap-3">
+                            <span className="truncate text-xs text-primary">
+                                {isOwn ? "You" : message.username}
                             </span>
-                            <span className="text-xs text-white">
+                            <span className="shrink-0 text-xs text-gray-400">
                                 {message.timestamp}
                             </span>
                         </div>
-                        <p className="py-1">{message.message}</p>
+                        <p className="whitespace-pre-wrap py-1">{message.message}</p>
                     </div>
                 )
             })}
