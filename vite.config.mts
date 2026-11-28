@@ -32,7 +32,9 @@ export default defineConfig({
     preview: {
         port: 5173
     },
-    server:{
+    server: {
+        port: 5173,
+        strictPort: true, // fail instead of silently switching to 5174, 5175, ...
         open: true,
     }
 })
