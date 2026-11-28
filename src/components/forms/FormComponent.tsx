@@ -90,7 +90,17 @@ const FormComponent = () => {
 
     return (
         <div className="flex w-full min-w-0 max-w-[500px] flex-col items-center justify-center gap-4 sm:p-8">
-            <img src={logo} alt="Code Sync" className="h-auto w-full max-w-full" />
+            <div className="flex w-full items-center justify-center gap-3 sm:gap-4">
+                <img src={logo} alt="" className="h-14 w-14 shrink-0 sm:h-20 sm:w-20" />
+                <div className="min-w-0">
+                    <h1 className="text-5xl font-medium leading-none tracking-tight sm:text-6xl">
+                        <span className="text-primary">Sync</span>tax
+                    </h1>
+                    <p className="mt-2 text-xs text-gray-300 sm:text-sm">
+                        Code, Chat and Collaborate. It&apos;s All in Sync.
+                    </p>
+                </div>
+            </div>
             <form onSubmit={joinRoom} className="flex w-full flex-col gap-4">
                 <input
                     type="text"

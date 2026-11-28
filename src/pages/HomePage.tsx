@@ -7,7 +7,7 @@ function HomePage() {
                 <div className="flex w-full min-w-0 animate-up-down justify-center sm:w-1/2">
                     <img
                         src={illustration}
-                        alt="Code Sync Illustration"
+                        alt="Synctax Illustration"
                         className="w-[220px] max-w-full sm:w-[420px]"
                     />
                 </div>
