@@ -20,6 +20,8 @@ import { useEffect, useMemo, useState, useRef, useCallback } from "react"
 import toast from "react-hot-toast"
 import { collaborativeHighlighting, updateRemoteUsers } from "./collaborativeHighlighting"
 
+const FILE_TAB_HEIGHT = 50
+
 function Editor() {
     const { users, currentUser } = useAppContext()
     const { activeFile, setActiveFile } = useFileSystem()
@@ -147,7 +149,8 @@ function Editor() {
             maxWidth="100vw"
             style={{
                 fontSize: fontSize + "px",
-                height: viewHeight,
+                // Leave room for the 50px file tab bar above the editor
+                height: viewHeight - FILE_TAB_HEIGHT,
                 position: "relative",
             }}
         />

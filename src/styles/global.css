@@ -56,10 +56,6 @@ body {
 
 /* Editor */
 
-.cm-editor {
-    max-height: 93vh;
-}
-
 .cm-editor .cm-scroller {
     font-family: "Space Mono", monospace;
     /* min-height: 100vh; */
@@ -70,16 +66,6 @@ select {
     -webkit-appearance: none;
     -moz-appearance: none;
     cursor: pointer;
-}
-
-@media screen and (max-width: 768px) {
-    .cm-editor {
-        max-height: calc(93vh - 60px);
-    }
-
-    .cm-editor .cm-scroller {
-        min-height: calc(93vh - 60px);
-    }
 }
 
 /* Github Corner */
