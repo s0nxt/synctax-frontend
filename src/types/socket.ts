@@ -2,6 +2,7 @@ import { Socket } from "socket.io-client"
 
 type SocketId = string
 
+// Must match server/src/types/socket.ts — a test checks the two stay in sync
 enum SocketEvent {
     JOIN_REQUEST = "join-request",
     JOIN_ACCEPTED = "join-accepted",
@@ -33,4 +34,5 @@ interface SocketContext {
     socket: Socket
 }
 
-export { SocketEvent, SocketContext, SocketId }
+export { SocketEvent }
+export type { SocketContext, SocketId }
