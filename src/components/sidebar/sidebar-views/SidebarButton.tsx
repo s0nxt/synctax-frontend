@@ -15,6 +15,7 @@ const ViewButton = ({ viewName, icon }: ViewButtonProps) => {
         useViews()
     const { isNewMessage } = useChatRoom()
     const [showTooltip, setShowTooltip] = useState(true)
+    const isActive = isSidebarOpen && activeView === viewName
 
     const handleViewClick = (viewName: VIEWS) => {
         if (viewName === activeView) {
@@ -30,7 +31,11 @@ const ViewButton = ({ viewName, icon }: ViewButtonProps) => {
             <button
                 onClick={() => handleViewClick(viewName)}
                 onMouseEnter={() => setShowTooltip(true)} // Show tooltip again on hover
-                className={`${buttonStyles.base} ${buttonStyles.hover}`}
+                aria-label={viewName}
+                aria-pressed={isActive}
+                className={`${buttonStyles.base} ${buttonStyles.hover} ${
+                    isActive ? "bg-darkHover text-primary" : ""
+                }`}
                 {...(showTooltip && {
                     "data-tooltip-id": `tooltip-${viewName}`,
                     "data-tooltip-content": viewName,
