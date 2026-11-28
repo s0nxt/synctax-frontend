@@ -1,4 +1,4 @@
-import SidebarButton from "@/components/sidebar/sidebar-views/SidebarButton"
+import SidebarButton from "@/components/sidebar/SidebarButton"
 import { useAppContext } from "@/context/AppContext"
 import { useSocket } from "@/context/SocketContext"
 import { useViews } from "@/context/ViewContext"
