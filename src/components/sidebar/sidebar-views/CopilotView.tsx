@@ -70,7 +70,7 @@ function CopilotView() {
         >
             <h1 className="view-title">Copilot</h1>
             <textarea
-                className="min-h-[120px] w-full rounded-md border-none bg-darkHover p-2 text-white outline-none"
+                className="min-h-[120px] w-full resize-y rounded-md border border-transparent bg-darkHover p-2 text-white outline-none focus:border-primary"
                 placeholder="What code do you want to generate?"
                 onChange={(e) => setInput(e.target.value)}
             />
@@ -83,7 +83,7 @@ function CopilotView() {
             </button>
             {output && (
                 <div className="flex justify-end gap-4 pt-2">
-                    <button title="Copy Output" onClick={copyOutput}>
+                    <button title="Copy Output" aria-label="Copy output" className="rounded p-1 hover:bg-darkHover" onClick={copyOutput}>
                         <LuCopy
                             size={18}
                             className="cursor-pointer text-white"
@@ -91,6 +91,9 @@ function CopilotView() {
                     </button>
                     <button
                         title="Replace code in file"
+                        aria-label="Replace code in file"
+                        className="rounded p-1 hover:bg-darkHover disabled:cursor-not-allowed disabled:opacity-40"
+                        disabled={!activeFile}
                         onClick={replaceCodeInFile}
                     >
                         <LuRepeat
@@ -100,6 +103,9 @@ function CopilotView() {
                     </button>
                     <button
                         title="Paste code in file"
+                        aria-label="Paste code in file"
+                        className="rounded p-1 hover:bg-darkHover disabled:cursor-not-allowed disabled:opacity-40"
+                        disabled={!activeFile}
                         onClick={pasteCodeInFile}
                     >
                         <LuClipboardPaste
@@ -109,15 +115,19 @@ function CopilotView() {
                     </button>
                 </div>
             )}
-            <div className="h-full rounded-lg w-full overflow-y-auto p-0">
+            <div className="min-h-0 w-full flex-1 overflow-y-auto break-words rounded-lg p-0">
                 <ReactMarkdown
                     components={{
                         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                        code({ inline, className, children, ...props }: any) {
+                        code({ className, children, ...props }: any) {
                             const match = /language-(\w+)/.exec(className || "")
                             const language = match ? match[1] : "javascript" // Default to JS
+                            // react-markdown v10 no longer passes `inline`; fenced blocks
+                            // have a language class or span multiple lines
+                            const isBlock =
+                                Boolean(match) || String(children).includes("\n")
 
-                            return !inline ? (
+                            return isBlock ? (
                                 <SyntaxHighlighter
                                     style={dracula}
                                     language={language}
@@ -127,13 +137,19 @@ function CopilotView() {
                                     {String(children).replace(/\n$/, "")}
                                 </SyntaxHighlighter>
                             ) : (
-                                <code className={className} {...props}>
+                                <code
+                                    className="rounded bg-darkHover px-1 py-0.5 font-mono text-sm text-primary"
+                                    {...props}
+                                >
                                     {children}
                                 </code>
                             )
                         },
                         pre({ children }) {
-                            return <pre className="h-full">{children}</pre>
+                            return <pre className="my-2">{children}</pre>
+                        },
+                        p({ children }) {
+                            return <p className="my-2 leading-relaxed">{children}</p>
                         },
                     }}
                 >
