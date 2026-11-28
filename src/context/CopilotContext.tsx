@@ -1,7 +1,7 @@
 import { ICopilotContext } from "@/types/copilot"
 import { createContext, ReactNode, useContext, useState } from "react"
 import toast from "react-hot-toast"
-import { model } from "../api/geminiApi"
+import { generateCode as requestCode } from "@/api/copilotApi"
 
 const CopilotContext = createContext<ICopilotContext | null>(null)
 
@@ -31,9 +31,7 @@ const CopilotContextProvider = ({ children }: { children: ReactNode }) => {
             toast.loading("Generating code...")
             setIsRunning(true)
 
-            const result = await model.generateContent(input)
-            const response = await result.response
-            const text = response.text()
+            const text = await requestCode(input)
 
             if (text) {
                 toast.success("Code generated successfully")
